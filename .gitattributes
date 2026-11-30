@@ -1,0 +1,9 @@
+# Shell scripts must keep LF endings: a CRLF copy fails to run under bash.
+*.sh   text eol=lf
+# Evidence and packaged output are binary.
+*.png  binary
+*.jpg  binary
+*.mp4  binary
+*.zip  binary
+*.exe  binary
+*.dll  binary
