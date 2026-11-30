@@ -1,0 +1,56 @@
+THIRD-PARTY NOTICES — Throw a Seed Assistant
+============================================
+
+This application bundles the following third-party components. The full
+license texts that were available with the installed packages are copied into
+this folder.
+
+Flutter / Dart runtime (flutter_windows.dll, data\)
+  Copyright 2013 The Flutter Authors.
+  BSD 3-Clause License. https://flutter.dev
+
+Python 3.10 runtime (inside engine\)
+  Copyright (c) Python Software Foundation.
+  PSF License Agreement. https://docs.python.org/3/license.html
+  Full text: LICENSES/Python-LICENSE.txt
+
+OpenCV (opencv-python, inside engine\)
+  Copyright (c) OpenCV team / Intel Corporation.
+  Apache License 2.0. https://opencv.org/license/
+  Full text: LICENSES/opencv-LICENSE.txt
+
+NumPy (inside engine\)
+  Copyright (c) NumPy developers.
+  BSD 3-Clause License. https://numpy.org
+  Full text: LICENSES/numpy-LICENSE.txt
+
+mss (inside engine\)
+  Copyright (c) Tibor Kiss.
+  MIT License. https://python-mss.readthedocs.io
+  Full text: LICENSES/mss-LICENSE.txt
+
+psutil (inside engine\)
+  Copyright (c) Giampaolo Rodola.
+  BSD 3-Clause License. https://github.com/giampaolo/psutil
+  Full text: LICENSES/psutil-LICENSE.txt
+
+pywin32 (inside engine\)
+  Copyright (c) Mark Hammond.
+  Python Software Foundation License. https://github.com/mhammond/pywin32
+  Full text: LICENSES/pywin32-License.txt
+
+PyInstaller bootloader (inside engine\)
+  Copyright (c) PyInstaller Development Team.
+  GPL v2.0 with a special exception that permits distributing bundled
+  applications under any license. https://pyinstaller.org
+  Full text: LICENSES/PyInstaller-COPYING.txt
+
+Microsoft Visual C++ runtime (vcruntime140.dll, vcruntime140_1.dll,
+msvcp140.dll)
+  Copyright (c) Microsoft Corporation. Redistributed under the Microsoft
+  Visual Studio redistributable license terms.
+  https://learn.microsoft.com/visualstudio/releases/2022/redistribution
+
+Roblox is a trademark of Roblox Corporation. This tool is an independent
+third-party helper and is not affiliated with or endorsed by Roblox
+Corporation. Use it in line with Roblox's terms of service.

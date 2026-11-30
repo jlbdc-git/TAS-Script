@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# Generated Flutter / Dart output
+# ---------------------------------------------------------------------------
+/build/
+/.dart_tool/
+/windows/flutter/ephemeral/
+/.flutter-plugins-dependencies
+/.widget_preview/
+/coverage/
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+*.iml
+/.idea/
+
+# ---------------------------------------------------------------------------
+# Generated Python / PyInstaller output
+# ---------------------------------------------------------------------------
+/_build/engine_build/
+/_build/engine_dist/
+__pycache__/
+*.py[cod]
+
+# ---------------------------------------------------------------------------
+# Packaged application (produced by tools/make_dist.sh, reproducible)
+# ---------------------------------------------------------------------------
+/_dist/
+*.zip
+
+# ---------------------------------------------------------------------------
+# Bundled engine build that used to sit next to the source exe.
+# The engine is built from cv_module.py; its templates live in assets/templates.
+# ---------------------------------------------------------------------------
+/engine/
+
+# ---------------------------------------------------------------------------
+# Portable runtime payload that used to sit in the source root
+# (the canonical runtime is now _dist/Throw_a_Seed_Assistant/)
+# ---------------------------------------------------------------------------
+/Throw a Seed Assistant.exe
+/flutter_windows.dll
+/msvcp140.dll
+/vcruntime140.dll
+/vcruntime140_1.dll
+/data/
+/LICENSES/
+
+# ---------------------------------------------------------------------------
+# Local diagnostics and backups (archived outside the project in Stage 0)
+# ---------------------------------------------------------------------------
+/_diagnostics/
+/_backup/
+*.log
+
+# ---------------------------------------------------------------------------
+# Tooling / OS noise
+# ---------------------------------------------------------------------------
+*.class
+*.swp
+.DS_Store
+.history
+.atom/
+.buildlog/

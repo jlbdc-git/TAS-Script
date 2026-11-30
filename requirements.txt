@@ -1,0 +1,9 @@
+# Detection engine dependencies (cv_module.py)
+# Install with:  pip install -r requirements.txt
+opencv-python>=4.8
+numpy>=1.24
+mss>=9.0
+psutil>=5.9
+
+# Windows-only: window enumeration, process-to-window mapping, PrintWindow capture
+pywin32>=306; sys_platform == "win32"
