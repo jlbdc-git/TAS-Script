@@ -48,10 +48,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   if (!window.Create(L"throw_a_seed_assistant", origin, size)) {
     return EXIT_FAILURE;
   }
-  // Show immediately instead of waiting for Flutter's first-frame callback:
-  // in release builds the first frame can complete before that callback is
-  // registered, which otherwise leaves the overlay window hidden.
-  window.Show();
+  // Do NOT show here. Showing before Flutter has painted its first frame
+  // exposes the unpainted (white) client area of this layered window and is
+  // the source of the startup white flash. The window is shown by
+  // FlutterWindow::OnCreate's SetNextFrameCallback, i.e. only after the first
+  // frame has been rendered. ForceRedraw() there guarantees that callback
+  // fires even when the first frame would otherwise be skipped.
   window.SetQuitOnClose(true);
 
   ::MSG msg;
