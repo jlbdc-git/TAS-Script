@@ -476,18 +476,41 @@ class _OverlayPanelState extends State<OverlayPanel> {
   /// interpreter search, nothing to install.
   String? _resolveBundledEngine() {
     final sep = Platform.pathSeparator;
-    final roots = <String>[];
+
+    // Step 1: Derive project root from exe path (like _resolveScript does).
+    // Directory.current is not reliable when the exe is launched from Windows
+    // Explorer, so we walk up from the exe's parent looking for cv_module.py
+    // or the _build directory, which identifies the project root.
+    String? projectRoot;
     try {
-      roots.add(File(Platform.resolvedExecutable).parent.path);
-    } catch (_) {}
-    roots.add(Directory.current.path);
-    for (final root in roots) {
-      for (final rel in ['engine${sep}throw_seed_engine.exe',
-                         'throw_seed_engine.exe']) {
-        final candidate = File('$root$sep$rel');
-        if (candidate.existsSync()) return candidate.absolute.path;
+      var dir = File(Platform.resolvedExecutable).parent;
+      for (var i = 0; i < 7; i++) {
+        final cvModule = File('${dir.path}${sep}cv_module.py');
+        if (cvModule.existsSync()) {
+          projectRoot = dir.path;
+          break;
+        }
+        final parent = dir.parent;
+        if (parent.path == dir.path) break;
+        dir = parent;
       }
-    }
+    } catch (_) {}
+    // Fallback: use current directory if derivation fails
+    projectRoot ??= Directory.current.path;
+
+    // Step 2: Check engine exe next to the project root
+    // (for portable ZIP where engine is next to the app exe in _dist/)
+    final exeNextToRoot = File('$projectRoot${sep}engine${sep}throw_seed_engine.exe');
+    if (exeNextToRoot.existsSync()) return exeNextToRoot.absolute.path;
+
+    // Step 3: Check _build/engine_dist/ from project root (Release build)
+    final buildEngine = File('$projectRoot${sep}_build${sep}engine_dist${sep}throw_seed_engine${sep}throw_seed_engine.exe');
+    if (buildEngine.existsSync()) return buildEngine.absolute.path;
+
+    // Step 4: Check _dist/Throw_a_Seed_Assistant/engine/ (packaged ZIP)
+    final distEngine = File('$projectRoot${sep}_dist${sep}Throw_a_Seed_Assistant${sep}engine${sep}throw_seed_engine.exe');
+    if (distEngine.existsSync()) return distEngine.absolute.path;
+
     return null;
   }
 
